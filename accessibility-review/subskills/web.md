@@ -70,7 +70,7 @@ Do not use accessibility-tree inspection as a substitute for keyboard or assisti
 - Custom `<div>`/`<span>` acting as a button, missing keyboard support and accessible name.
 - Dynamic error or status update not wrapped in a live region, so it's silent to assistive technology.
 - Status or required-field state conveyed by color alone.
-- Accent-colored text on a tint of the same accent (current nav link, hovered menu item, pressed filter) under 4.5:1 — use `--app-accent-on-tint`; check dark mode too, where a white-on-accent selected state can drop to about 1.7:1.
+- Text of a tinted state (current nav link or step, focused or hovered menu item, pressed button or chip, status badge) under 7:1 (WCAG 2.2 AAA, 1.4.6) — use `--app-tint` (or `--app-tint-soft`) behind `--app-accent-on-tint`, never an accent tint the app mixes itself; check dark mode too, where a white-on-accent selected state can drop to about 1.7:1.
 - Form control borders (text, date, select, checkbox, radio) under 3:1 against what they sit on (WCAG 1.4.11). Pico's default border is about 1.4:1. Use `--app-control-border` (Marin UI 1.23.0, shell 1.10.1 and later), never `--app-border`, which is a decorative divider. When overriding a Pico variable, match Pico's selector (`:root:not([data-theme=dark])`); a plain `:root` rule loses to it, and a measured contrast that does not change is the clue.
 - An ARIA reference (`aria-labelledby`, `aria-controls`, `aria-describedby`) to an id that does not exist yet, for example a dialog that is named by a title created only when it opens. Add the attribute when the target is created, or keep the target in the markup. WAVE reports this as an error.
 - An empty `<table>` that is filled later (a screen-reader table behind a chart). Scanners see an empty layout table. Fill it on every render, and draw only the chart lazily.
@@ -89,6 +89,8 @@ Do not use accessibility-tree inspection as a substitute for keyboard or assisti
 - Card titles written as `h3` directly under the page's `h1`, skipping a level.
 - A sign-in screen that hides the page's `main`, leaving no main landmark.
 - A link inside a visually hidden heading: a Tab stop with nothing to see.
+- A menu that stays open when focus leaves it (Tab past its last item), so it covers what gets focus next (2.4.12 Focus Not Obscured (Enhanced)).
+- An action button drawn by hand, joined to its neighbor, smaller than 44 by 44 pixels or closer than 8 pixels (2.5.5), or an action whose result is not announced or clears on a timer (4.1.3, 2.2.3). `audit-actions.py` lists hand-built ones.
 - A card list that script fills, with no heading above it but the page title (the card titles skip a level). `audit-a11y.py` finds it in the HTML; Lighthouse finds it in the running page.
 - A script in the page head with no `defer` (a zip tool, a spreadsheet reader, a chart library): the page shows nothing until it has downloaded and run. Defer it, or fetch it when its feature is used.
 - A page whose first content is drawn only after a large data file has downloaded (even if a small preview is fetched first): a speed test counts the first content as waiting for the large file. Put the first items in the page when it is built.

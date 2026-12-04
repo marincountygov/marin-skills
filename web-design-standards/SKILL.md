@@ -15,7 +15,7 @@ This skill covers page-structure and navigation conventions only. It does not co
 
 A header holds navigation only: the identity mark, the app name, and primary navigation links (`app-nav`). It does not hold one-off utility or action links such as "View JSON-LD," "Download," "Edit this page," or "Copy link."
 
-Put utility and document actions in the page body, near the content they act on — for example a `doc-actions` row directly under the document title (share, download HTML, download JSON) rather than in the header bar. This keeps the header's contents predictable across every page: a user should always be able to look at the header and see only "where am I and where can I go," never a mix of navigation and one-off actions.
+Put utility and document actions in the page body, near the content they act on — for example the page's `<marin-actions context="page">` group directly under its title (Copy, Download, Share, Bookmark, Print) rather than in the header bar. Every page has one. This keeps the header's contents predictable across every page: a user should always be able to look at the header and see only "where am I and where can I go," never a mix of navigation and one-off actions.
 
 ## Header on pages below the home page
 
@@ -35,7 +35,7 @@ The MarinOS banner and the site favicon both use the same shared MarinOS icon (t
 
 Every MarinDocs document page embeds a `<script type="application/ld+json">` block describing the document (schema.org `HowTo`/`DigitalDocument`, extended with the `marin:` vocabulary for fields schema.org doesn't cover — responsible roles, decision branches, workflow metadata). This is not optional metadata bolted on for SEO: it is load-bearing content that the page's own JavaScript reads at runtime —
 
-- the **Download JSON** action in `doc-actions` serializes this exact block;
+- the **JSON** item in the page group's Download menu serializes this exact block;
 - the **Flow view**, where present, is rendered entirely from this block (section/step names, ordering, and branching), not from separate data;
 - any future machine consumer (search, another MarinOS app, a data export) should be able to read one canonical structured block instead of scraping the rendered HTML.
 
@@ -47,7 +47,7 @@ Keep the JSON-LD in sync with the visible page: a heading, step name, or section
 - On directory cards, make the heading the destination link; do not add a duplicate "Open" link.
 - A card holds a heading and one description only — no identifier, count, section total, or "Updated" line stacked underneath — unless the request specifically asks for that metadata to be shown on the card. Metadata like that belongs on the destination page, not repeated on every card that links to it.
 - Bare `<nav>` elements do not use Pico's default `justify-content: space-between` — `marin-ui` resets it sitewide (`nav { justify-content: flex-start; }`) so nav content groups together by default; a component that needs its items spread apart sets `justify-content` explicitly for that one case.
-- Grouped document actions (Share, Download, and similar multi-option controls) use the shared `.menu` disclosure-button component rather than a row of separate always-visible buttons once there's more than one option per action. See [`marin-ui/docs/components.md`](https://github.com/marincountygov/marin-ui/blob/main/docs/components.md) for the component markup.
+- Action buttons (Copy, Download, Share, Bookmark, Print, RSS, Expand) come from the shell's `<marin-actions>`, in that order, spaced 8 pixels apart at 44 pixels square; `vendor/marinos/audit-actions.py . --fail` runs in every app's `scripts/check.sh`. Any other choice with several options uses the shared `.menu` disclosure-button component rather than a row of separate always-visible buttons. A menu closes when focus leaves it (WCAG 2.2 AAA, 2.4.12), and its focused or hovered item uses `--app-tint` behind `--app-accent-on-tint` (7:1). See [`marin-ui/docs/components.md`](https://github.com/marincountygov/marin-ui/blob/main/docs/components.md) for the component markup.
 - Do not add external font, CSS framework, icon, or JavaScript CDN references to page chrome. Use the local files the Marin App Shell installs; body/UI text comes from local Open Sans and heading/display text from local Jost when the bundle supplies those tokens.
 
 ## Links say what they do
