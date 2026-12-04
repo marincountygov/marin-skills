@@ -90,7 +90,7 @@ Do not use accessibility-tree inspection as a substitute for keyboard or assisti
 - A sign-in screen that hides the page's `main`, leaving no main landmark.
 - A link inside a visually hidden heading: a Tab stop with nothing to see.
 - A menu that stays open when focus leaves it (Tab past its last item), so it covers what gets focus next (2.4.12 Focus Not Obscured (Enhanced)).
-- An action button drawn by hand, joined to its neighbor, smaller than 44 by 44 pixels or closer than 8 pixels (2.5.5), or an action whose result is not announced or clears on a timer (4.1.3, 2.2.3). `audit-actions.py` lists hand-built ones.
+- An action button drawn by hand, joined to its neighbor, smaller than 44 by 44 pixels or closer than 8 pixels (2.5.5), or an action whose result is not announced or clears on a timer (4.1.3, 2.2.3). A Sort group or sortable table header that does not say the new order (4.1.3) or sets `aria-sort` by hand. `audit-actions.py` lists hand-built ones; Sort comes from `<marin-sort>` and the shell's table header sort.
 - A card list that script fills, with no heading above it but the page title (the card titles skip a level). `audit-a11y.py` finds it in the HTML; Lighthouse finds it in the running page.
 - A script in the page head with no `defer` (a zip tool, a spreadsheet reader, a chart library): the page shows nothing until it has downloaded and run. Defer it, or fetch it when its feature is used.
 - A page whose first content is drawn only after a large data file has downloaded (even if a small preview is fetched first): a speed test counts the first content as waiting for the large file. Put the first items in the page when it is built.
