@@ -41,6 +41,7 @@ All files live in [`marin-spec`](https://github.com/marincountygov/marin-spec). 
 
 ## Boundaries
 
+- The order of work for a new project, including review and approval before building, belongs to `marin-new-project`. When it is in use, its stages decide what happens after the spec.
 - Building the app belongs to `marin-app-builder`.
 - A deep security review belongs to `security-review`.
 - Changing the standard, prompts, or templates happens in the `marin-spec` repo, not here.
