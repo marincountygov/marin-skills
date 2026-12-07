@@ -28,7 +28,10 @@
       "title": "Run",
       "body": "steps/run.md",
       "prompts": [
-        "prompts/make-an-image.md"
+        {
+          "file": "prompts/make-an-image.md",
+          "title": "Make an image prompt"
+        }
       ]
     },
     {

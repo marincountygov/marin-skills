@@ -11,12 +11,24 @@ permissions:
 jobs:
   guides:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: marin-skills
     steps:
       - uses: actions/checkout@v7
         with:
+          path: marin-skills
+          persist-credentials: false
+      # The spec tests compare the prompts and templates with the standard.
+      - uses: actions/checkout@v7
+        with:
+          repository: marincountygov/marin-digital-standards
+          ref: main
+          path: marin-digital-standards
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python3 marin-chat/scripts/check_guides.py
       - run: python3 -m unittest discover -s marin-chat/tests -v
+      - run: python3 -m unittest discover -s marin-spec/tests -v

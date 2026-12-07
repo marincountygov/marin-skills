@@ -33,7 +33,7 @@ Done when the starter page runs.
 
 - The user puts notes, transcripts, examples and other source material in `discovery/`. The folder comes with the template.
 - If `discovery/` is missing or Git does not ignore its contents, fix that before anything is added: copy `discovery/README.md` and the `discovery/` lines of `.gitignore` from the template.
-- If there is no interview yet, offer the interview guide in the `marin-spec` repo.
+- If there is no interview yet, offer the [interview guide](../marin-spec/interview-guide.md).
 
 Done when the user says the material is in.
 

@@ -15,6 +15,7 @@ from pathlib import Path
 
 SCHEMA = Path(__file__).resolve().parents[1] / "schema/guide.schema.json"
 PROMPT_LIMIT = 7000  # so a prompt pastes cleanly, with room for the person's material
+INCLUDE = re.compile(r"^<!-- include: (\S+) -->$", re.M)
 TYPES = {"object": dict, "array": list, "string": str}
 
 
@@ -80,7 +81,7 @@ def check_guide(path: Path, schema: dict) -> tuple[list[str], list[str]]:
 
     named = set()
     for step in guide["steps"]:
-        for name in [step["body"], *step.get("prompts", [])]:
+        for name in [step["body"], *(p["file"] for p in step.get("prompts", []))]:
             named.add(name)
             file = folder / name
             if not file.is_file():
@@ -94,6 +95,11 @@ def check_guide(path: Path, schema: dict) -> tuple[list[str], list[str]]:
                     errors.append(f"{name} must hold only the prompt, with no title or code fence")
                 if len(body) > PROMPT_LIMIT:
                     errors.append(f"{name} is {len(body)} characters; the limit is {PROMPT_LIMIT}")
+    # A step body can pull in a file of its skill, so that text is kept once: <!-- include: name.md -->
+    for body in sorted((folder / "steps").glob("*.md")):
+        for name in INCLUDE.findall(body.read_text(encoding="utf-8")):
+            if ".." in name or not (folder.parents[1] / name).is_file():
+                errors.append(f"steps/{body.name} includes {name}, which is not a file of this skill")
     used = {p.relative_to(folder).as_posix() for sub in ("steps", "prompts") for p in (folder / sub).glob("*.md")}
     errors += [f"{name} is not used by any step" for name in sorted(used - named)]
 
