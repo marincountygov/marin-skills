@@ -101,6 +101,10 @@ When the app lets people browse, filter, and summarize records, copy the interac
 
 Show every state: loading, error with retry, no results, and an empty calendar month. The loading message is always "Loading {app name}…" (see "Wording for messages" below). Use `marin-skills/data-visualization-skill` for chart choices and accessible alternatives.
 
+## Offline use
+
+Only when the spec says the app must work with no connection (field or emergency use). Most apps do not need it. Follow "Offline use" in `marin-ui/docs/components.md`, and copy `marin-emergency` (`sw.js`, `assets/data.js`, `tests/browser_offline.py`) instead of writing it again. Never save private data for offline use: a password screen does not protect the saved copy. Test offline on the devices people will use.
+
 ## Wording for messages
 
 - **Loading:** any "still loading" text, in the page or in a section, reads `Loading {app name}…` (for example `Loading Marin Reach…`), including the text announced to screen readers. Do not name the data being loaded ("Loading engagement records…") and do not write a bare "Loading…". Marin App Shell 1.12.2 and later builds its own sections' messages this way and exposes `window.MarinAppShell.loadingMessage()` for an app's own text.
