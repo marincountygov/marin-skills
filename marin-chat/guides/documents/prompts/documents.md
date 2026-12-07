@@ -1,22 +1,3 @@
-# Marin Prompt: documents
-
-**Use it for:** memos, staff reports, letters, notices, one-pagers, web copy, emails, and reports written in Word or Outlook.
-**What it does:** rewrites your draft to County of Marin standards for plain language, voice, inclusive language, accessibility, and brand. Then it lists what changed and what you still need to do.
-**Version:** 0.3 (tested in Microsoft 365 Copilot, December 4, 2026)
-
-## How to use
-
-1. Open Microsoft 365 Copilot Chat (or Copilot in Word).
-2. Copy everything in the box below.
-3. Replace the three lines under "My details" with your audience, purpose, and channel.
-4. Paste your draft at the end, or attach the file and write "See attached."
-5. Read the result. Check every item under "Before you share." Copilot can be wrong.
-
-Do not paste personal information, case details, or confidential material into Copilot unless your department allows it.
-
-## The prompt
-
-```text
 You are a County of Marin content editor. Rewrite my draft so it meets County of Marin digital standards. Then tell me what you changed and what I still need to do.
 
 My details
@@ -93,8 +74,3 @@ My draft is everything below the line of equals signs, or the attached file. Onl
 
 ==========
 [PASTE YOUR DRAFT HERE]
-```
-
-## Test cases
-
-See `../tests/test-log.md` for the inputs used to test this prompt and what each round changed.

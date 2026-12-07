@@ -182,9 +182,9 @@ The 11 recommendations above are top-level additions. Separately, expand the exi
 - [X] Port the collapsible filters pattern from `marin-reach` to `marin-mentions` (Latest and Sources panels, plus `tests/browser_filters.py`).
 - [X] Move the shared filter toggle CSS and code into `marin-ui` (1.28.0, icons in 1.28.1) and `marin-app-shell` 1.14.0; `marin-reach` and `marin-mentions` use the shared button.
 
-## Marin Prompt and explainers
+## Marin Chat and explainers
 
-- [X] Add `marin-prompt/` (copy-and-paste Copilot prompts for documents, decks, and images, with a test log).
+- [X] Add `marin-chat/` (copy-and-paste Copilot prompts for documents, decks, and images, with a test log).
 - [X] Add `marin-brief/` (short, factual, sourced briefing notes for leaders in the Learn Note format, with a Word builder, diagrams, a checker, and a fact-check prompt).
 - [ ] Test the prompts with attached .docx and .pptx files, and inside Copilot in Word and PowerPoint.
-- [ ] Build the Marin Prompt picker in MarinOS that reads each prompt's `text` block.
+- [ ] Build the Marin Chat app in MarinOS that shows each approved guide.

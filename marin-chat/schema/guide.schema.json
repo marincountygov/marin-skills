@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Marin Chat guide",
+  "description": "One guide: <skill>/guides/<id>/guide.json. Marin Chat shows a guide only when its status is approved.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "description",
+    "category",
+    "icon",
+    "owner",
+    "status",
+    "version",
+    "testedWith",
+    "testedOn",
+    "approvedBy",
+    "approvedOn",
+    "reviewBy",
+    "dataWarning",
+    "steps"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "[^.]$",
+      "not": {
+        "pattern": "County of Marin"
+      }
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "icon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lucide",
+        "markup"
+      ],
+      "properties": {
+        "lucide": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "markup": {
+          "type": "string",
+          "pattern": "^<(path|circle|rect|line|polyline|polygon|ellipse)\\b"
+        }
+      }
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "tested",
+        "approved"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "testedWith": {
+      "type": "string"
+    },
+    "testedOn": {
+      "type": "string",
+      "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$"
+    },
+    "approvedBy": {
+      "type": "string"
+    },
+    "approvedOn": {
+      "type": "string",
+      "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$"
+    },
+    "reviewBy": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "dataWarning": {
+      "type": "string",
+      "minLength": 1
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "body"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body": {
+            "type": "string",
+            "pattern": "^steps/[a-z0-9-]+\\.md$"
+          },
+          "prompts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^prompts/[a-z0-9-]+\\.md$"
+            }
+          }
+        }
+      }
+    }
+  }
+}
