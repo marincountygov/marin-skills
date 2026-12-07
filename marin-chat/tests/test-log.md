@@ -1,4 +1,4 @@
-# Marin Prompt test log
+# Marin Chat test log
 
 All tests ran in Microsoft 365 Copilot Chat (work account, commercial data protection, "Auto" model) on December 4, 2026. Each run used a new chat. Inputs are in `inputs/`. All test content is made up.
 

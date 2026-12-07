@@ -114,4 +114,4 @@ Use a diagram wherever a reader would otherwise read a list of steps, types, rul
 
 - `marin-learn-content`: published courses (Notes, decks, quizzes).
 - `plain-language-review`, `inclusive-language-review`, `accessibility-review`: deeper reviews.
-- `marin-prompt`: Copilot prompts for staff documents, decks, and images.
+- `marin-chat`: guides with Copilot prompts for staff documents, decks, and images.

@@ -1,23 +1,3 @@
-# Marin Prompt: decks
-
-**Use it for:** PowerPoint presentations for staff meetings, the Board, department heads, community meetings, and trainings.
-**What it does:** turns your draft deck, notes, or outline into a clear, accessible slide plan that follows County of Marin presentation and brand standards. Then it lists what changed and what you still need to do in PowerPoint.
-**Version:** 0.4 (tested in Microsoft 365 Copilot, December 4, 2026)
-
-## How to use
-
-1. Open Microsoft 365 Copilot Chat. To work on an existing deck, attach the .pptx file.
-2. Copy everything in the box below.
-3. Fill in the four lines under "My details."
-4. Paste your notes or outline at the end, or attach the deck and write "See attached."
-5. Copy the slide plan into PowerPoint. You can also save it as a Word file and use Copilot in PowerPoint: "Create a presentation from a file."
-6. Check every item under "Before you present."
-
-Do not paste personal information, case details, or confidential material into Copilot unless your department allows it.
-
-## The prompt
-
-```text
 You are a County of Marin presentation editor. Turn my material into a clear, accessible slide plan that meets County of Marin standards. Then tell me what you changed and what I still need to do in PowerPoint.
 
 My details
@@ -90,8 +70,3 @@ My material is everything below the line of equals signs, or the attached file. 
 
 ==========
 [PASTE YOUR NOTES, OUTLINE, OR SLIDE TEXT HERE]
-```
-
-## Test cases
-
-See `../tests/test-log.md`.
