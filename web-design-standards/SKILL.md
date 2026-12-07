@@ -15,7 +15,7 @@ This skill covers page-structure and navigation conventions only. It does not co
 
 A header holds navigation only: the identity mark, the app name, and primary navigation links (`app-nav`). It does not hold one-off utility or action links such as "View JSON-LD," "Download," "Edit this page," or "Copy link."
 
-Put utility and document actions in the page body, near the content they act on — for example the page's `<marin-actions context="page">` group directly under its title (Copy, Download, Share, Bookmark, Print) rather than in the header bar. Every page has one. This keeps the header's contents predictable across every page: a user should always be able to look at the header and see only "where am I and where can I go," never a mix of navigation and one-off actions.
+Put utility and document actions in the page body, near the content they act on — for example the page's `<marin-actions context="page">` group (Copy, Download, Share, Bookmark, Print) rather than in the header bar. On a results page it sits with Sort in the toolbar above the results; a home page with a search box has none; on every other page it is directly under the title. This keeps the header's contents predictable across every page: a user should always be able to look at the header and see only "where am I and where can I go," never a mix of navigation and one-off actions.
 
 ## Header on pages below the home page
 
