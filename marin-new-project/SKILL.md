@@ -1,0 +1,83 @@
+---
+name: marin-new-project
+summary: Take a new MarinOS project from an empty repo to a live app in seven stages, with an approval before anything is built.
+description: Use this skill when asked to start, stand up, or kick off a new MarinOS project or app, or to resume one that has not launched yet. It sets the order of the work (create, gather, spec, plan, review, build, launch) and hands each stage to the skill or repo that owns it.
+---
+
+# Marin new project
+
+## Purpose
+
+Start every new MarinOS app the same way. This skill sets the order. It does not own the spec standard, the template or the build rules, and does not copy them.
+
+For MarinOS apps only.
+
+## Find the stage first
+
+Work in the new app's repository. If `plans/BUILD-PLAN.md` exists, read its status line and resume there. Otherwise, if `SPEC.md` exists, go to stage 4. Otherwise, if the repository has files from the template, go to stage 2. Otherwise, start at stage 1.
+
+Tell the user which stage you are on.
+
+## Stages
+
+Stop at the end of each stage, report briefly, and wait.
+
+### 1. Create
+
+- The user creates the repository from [`marin-app-template`](https://github.com/marincountygov/marin-app-template) ("Use this template") and clones it next to the other `marin-*` folders. Create or publish a repository only if the user asks.
+- Run it locally as the template README says.
+
+Done when the starter page runs.
+
+### 2. Gather
+
+- The user puts notes, transcripts, examples and other source material in `discovery/`. The folder comes with the template.
+- If `discovery/` is missing or Git does not ignore its contents, fix that before anything is added: copy `discovery/README.md` and the `discovery/` lines of `.gitignore` from the template.
+- If there is no interview yet, offer the interview guide in the `marin-spec` repo.
+
+Done when the user says the material is in.
+
+### 3. Spec
+
+- Follow the [`marin-spec`](../marin-spec/SKILL.md) skill on everything in `discovery/`.
+- Write `SPEC.md` and `PROJECT-BRIEF.md` at the root of the repository.
+
+Done when the blocking questions are answered.
+
+### 4. Plan
+
+- Write `plans/BUILD-PLAN.md`: the build steps in order, each small enough for one session, each naming the requirement IDs it covers and how to check it.
+- Put this line directly under the title: `Status: Stage 5, in review`.
+
+Done when the plan is written.
+
+### 5. Review
+
+- The owner and others comment. Update `SPEC.md`, `PROJECT-BRIEF.md` and the plan.
+- When the owner approves, set the status line to `Status: Approved (date), stage 6`.
+
+Done when the owner approves. Do not take silence or a partial answer as approval.
+
+### 6. Build
+
+- Follow the [`marin-app-builder`](../marin-app-builder/SKILL.md) skill, one plan step at a time.
+- Mark each step done in the plan.
+- If the work shows the spec is wrong, stop, update the spec and plan, and get approval again.
+
+Done when every acceptance criterion in `SPEC.md` passes.
+
+### 7. Launch
+
+- Run the checks and the reviews the builder skill calls for.
+- Replace the template's `README.md` and `AGENTS.md` text with the app's own.
+- Register the app in the MarinOS catalog, as the builder skill describes, if the owner wants it listed.
+- Delete `plans/BUILD-PLAN.md`.
+
+Done when the owner signs off.
+
+## Rules
+
+- Build nothing before stage 5 is approved.
+- Never commit anything in `discovery/` except its `README.md`. Do not force-add it.
+- The repository may be public. Before the first commit of `SPEC.md` or `PROJECT-BRIEF.md`, check them for names of people, contact details and other sensitive details, and tell the user what you find.
+- Commit, push or publish only when the user asks.

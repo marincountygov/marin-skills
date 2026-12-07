@@ -33,6 +33,8 @@ Do not invent a new visual pattern, component, or copy convention when an approv
 
 ## Build workflow
 
+For a new project that has no approved spec yet, start with the [`marin-new-project`](../marin-new-project/SKILL.md) skill.
+
 1. If the owner has a finished Marin Spec (`SPEC.md`, written with the `marin-spec` skill or the Marin Spec app), build from it: read all of it, including Non-goals and Open questions, map each requirement to the template, and check each acceptance criterion before finishing. Ask only about blocking questions. The spec says what to build; the standards and the template decide how it looks and behaves.
 2. Confirm scope: a small internal tool, review app, data-cleanup utility, form workflow, or dashboard (the default case this skill covers), or a resident-facing public service (also apply `marin-digital-standards/product-design`).
 3. Start the project from `marin-app-template` (use it as the GitHub template, or copy its structure) rather than assembling `index.html`, the shell, branding, menu behavior, or font loading from scratch. Its vendored shell (`vendor/marinos/marinos.css` and `marinos.js`) already contains Pico, the Marin UI styles and the shared behavior, and the template carries local Open Sans for body/UI text and local Jost for headings. Install the current shell release into a new app with `marin-app-shell/scripts/install.sh`; never copy files from `marin-ui` or edit `vendor/marinos/`. Don't introduce React, Vue, Svelte, Angular, Next.js, Tailwind, Bootstrap, npm build steps, frontend routing frameworks, Google Fonts, Adobe Fonts, jsDelivr, unpkg, cdnjs, or other runtime static-asset CDNs unless explicitly requested and justified — the template deliberately has none.
