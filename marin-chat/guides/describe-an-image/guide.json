@@ -28,7 +28,10 @@
       "title": "Run",
       "body": "steps/run.md",
       "prompts": [
-        "prompts/describe-an-image.md"
+        {
+          "file": "prompts/describe-an-image.md",
+          "title": "Describe an image prompt"
+        }
       ]
     },
     {

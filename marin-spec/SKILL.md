@@ -14,21 +14,21 @@ Run the Marin Spec workflow directly: analyze the project material, resolve gaps
 
 ## Read first
 
-All files live in [`marin-spec`](https://github.com/marincountygov/marin-spec). Read the current versions each time.
+Read the current versions each time.
 
-- `standard/SPEC-STANDARD.md`: the section list, evidence rules, question classes, ID formats, and review criteria.
-- `standard/INTERVIEW-GUIDE.md`: the questions to ask when there is no transcript yet.
+- [The Marin Spec standard](https://github.com/marincountygov/marin-digital-standards/blob/main/product-design/spec-standard.md) (`marin-digital-standards`): the section list, evidence rules, question classes, ID formats, and review criteria.
+- `interview-guide.md`: the questions to ask when there is no transcript yet.
 - `templates/SPEC-TEMPLATE.md` and `templates/PROJECT-BRIEF-TEMPLATE.md`: the output shape.
-- `prompts/01-analyze.md` through `prompts/05-build.md`: the instructions for each step. Follow them as written.
+- `guides/spec/prompts/01-analyze.md` through `05-build.md`: the instructions for each step. Follow them as written.
 
 ## Workflow
 
 1. **Gather.** Read every file and message the user supplies. If there is no interview, offer the interview guide and ask the questions that matter. Do not invent answers.
-2. **Analyze.** Follow `prompts/01-analyze.md`. Label every item Confirmed, Inferred, Recommended, or Open question. Do not write the spec yet.
-3. **Resolve.** Follow `prompts/02-find-gaps.md`. Ask only blocking and important questions, in plain language. Leave implementation decisions to the builder.
-4. **Spec.** Follow `prompts/03-create-spec.md` and write `SPEC.md` and `PROJECT-BRIEF.md` using the templates. Offer a Word copy of each (or formatted text the user can paste into Word) so the team can review the spec.
-5. **Review.** Follow `prompts/04-review-spec.md`. List material issues first and wait for answers before rewriting. Keep existing IDs.
-6. **Hand off.** For a MarinOS app, give the final `SPEC.md` to the `marin-app-builder` skill and the guidance in `prompts/05-build.md`.
+2. **Analyze.** Follow `guides/spec/prompts/01-analyze.md`. Label every item Confirmed, Inferred, Recommended, or Open question. Do not write the spec yet.
+3. **Resolve.** Follow `guides/spec/prompts/02-find-gaps.md`. Ask only blocking and important questions, in plain language. Leave implementation decisions to the builder.
+4. **Spec.** Follow `guides/spec/prompts/03-create-spec.md` and write `SPEC.md` and `PROJECT-BRIEF.md` using the templates. Offer a Word copy of each (or formatted text the user can paste into Word) so the team can review the spec.
+5. **Review.** Follow `guides/spec/prompts/04-review-spec.md`. List material issues first and wait for answers before rewriting. Keep existing IDs.
+6. **Hand off.** For a MarinOS app, give the final `SPEC.md` to the `marin-app-builder` skill and the guidance in `guides/spec/prompts/05-build.md`.
 
 ## Rules
 
@@ -44,4 +44,5 @@ All files live in [`marin-spec`](https://github.com/marincountygov/marin-spec). 
 - The order of work for a new project, including review and approval before building, belongs to `marin-new-project`. When it is in use, its stages decide what happens after the spec.
 - Building the app belongs to `marin-app-builder`.
 - A deep security review belongs to `security-review`.
-- Changing the standard, prompts, or templates happens in the `marin-spec` repo, not here.
+- Change the standard in `marin-digital-standards`. Change the prompts, templates, interview guide, and guide steps here. The copies in the `marin-spec` app repo are frozen until the app reads from here.
+- Guide rules, status, and approval are in the `marin-chat` skill. Run `python3 -m unittest discover -s marin-spec/tests` after a change, with `marin-digital-standards` checked out beside this repo.

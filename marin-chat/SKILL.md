@@ -21,10 +21,13 @@ Give County staff tested prompts they can paste into Microsoft 365 Copilot to br
 | Documents | `guides/documents/` | Rewrites a memo, letter, notice, email, web copy, or report, then lists changes and what is left to do |
 | Make an image | `guides/make-an-image/` | Creates an on-brand image with no text or logos, plus alt text |
 
+The Project spec guide is in the `marin-spec` skill, at `marin-spec/guides/spec/`.
+
 Any skill in this repo can add a guide at `<skill>/guides/<id>/`:
 
 - `guide.json`: title, card text, icon, owner, status, version, test and review dates, data warning, and steps. Fields are in `schema/guide.schema.json`.
-- `steps/*.md`: the text of each step. Each `##` heading becomes a box on the step.
+- `steps/*.md`: the text of each step. Each `##` heading becomes a box on the step. A line `<!-- include: name.md -->` pulls in a file from the skill folder, so that text is kept once.
+- Each prompt in a step has a `file`, a `title`, and an optional `note`. Prompts show after the step's first box.
 - `prompts/*.md`: only the prompt, with no title or code fence, so Copy takes the whole file.
 
 The Marin Chat app (planned in MarinOS) shows only approved guides.

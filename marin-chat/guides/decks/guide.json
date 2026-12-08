@@ -28,7 +28,10 @@
       "title": "Run",
       "body": "steps/run.md",
       "prompts": [
-        "prompts/decks.md"
+        {
+          "file": "prompts/decks.md",
+          "title": "Decks prompt"
+        }
       ]
     },
     {

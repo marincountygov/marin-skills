@@ -49,6 +49,12 @@ class CheckGuides(unittest.TestCase):
     def test_unused_file(self):
         self.broken(lambda d, f: (f / "steps/old.md").write_text("Old"), "is not used")
 
+    def test_missing_include(self):
+        self.broken(lambda d, f: (f / "steps/run.md").write_text("<!-- include: none.md -->\n"), "is not a file of this skill")
+
+    def test_prompt_needs_a_title(self):
+        self.broken(lambda d, f: d["steps"][1]["prompts"][0].pop("title"), "is missing title")
+
     def test_long_prompt(self):
         self.broken(lambda d, f: (f / "prompts/documents.md").write_text("x" * 7001), "the limit is 7000")
 
