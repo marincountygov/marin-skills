@@ -5,7 +5,7 @@ A single starting point for standing up a new Marin project: create the repo, ad
 ## What exists today
 
 - `marin-app-template` is a public GitHub template for new apps.
-- `marin-spec` holds the spec standard, prompts and templates.
+- `marin-digital-standards` holds the spec standard, and `marin-skills` holds its prompts and templates.
 - The `marin-spec` skill turns project material into `SPEC.md` and `PROJECT-BRIEF.md`.
 - The `marin-app-builder` skill builds an app from a finished spec.
 

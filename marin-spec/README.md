@@ -1,6 +1,6 @@
 # Marin Spec Skill
 
-A reusable AI Skill that runs the [Marin Spec](https://github.com/marincountygov/marin-spec) workflow without the Marin Spec app: turn interview notes and project documents into a build-ready `SPEC.md` and `PROJECT-BRIEF.md`, or review an existing spec against the standard.
+A reusable AI Skill that runs the workflow of the Project spec guide in [Marin Chat](https://github.com/marincountygov/marin-chat) without the app: turn interview notes and project documents into a build-ready `SPEC.md` and `PROJECT-BRIEF.md`, or review an existing spec against the standard.
 
 The skill is thin on purpose. The standard lives in [marin-digital-standards](https://github.com/marincountygov/marin-digital-standards/blob/main/product-design/spec-standard.md). The prompts, templates, and interview guide live here, in one copy.
 
