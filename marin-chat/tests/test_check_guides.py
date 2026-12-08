@@ -32,7 +32,7 @@ class CheckGuides(unittest.TestCase):
             self.assertIn(expected, result.stdout)
 
     def test_approval_needs_a_name_and_date(self):
-        self.broken(lambda d, f: d.update(status="approved"), "needs approvedBy and approvedOn")
+        self.broken(lambda d, f: d.update(status="approved", approvedBy="", approvedOn=""), "needs approvedBy and approvedOn")
 
     def test_id_matches_folder(self):
         self.broken(lambda d, f: d.update(id="memos"), "does not match the folder")
