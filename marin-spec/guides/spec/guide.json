@@ -9,12 +9,12 @@
     "markup": "<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>"
   },
   "owner": "County of Marin",
-  "status": "draft",
+  "status": "approved",
   "version": "0.1",
-  "testedWith": "",
-  "testedOn": "",
-  "approvedBy": "",
-  "approvedOn": "",
+  "testedWith": "ChatGPT",
+  "testedOn": "2026-12-07",
+  "approvedBy": "Owner",
+  "approvedOn": "2026-12-07",
   "reviewBy": "2027-06-07",
   "dataWarning": "Take out personal information the project does not need before you upload files. You are responsible for what you upload.",
   "steps": [
