@@ -33,6 +33,7 @@ Find what is slowing a page down or moving it around, fix the cause in the right
 | Biggest files | A library most visitors never use (Excel reader, map, generator), or a data file of megabytes | Load it on use; draw a first view from the page itself |
 | Long tasks and page size | A list drawn in full, hidden menus on every card | Draw 100 and "Show more"; write a card's detail when it is opened |
 | Layout shift | Content that arrives late pushes what is on screen | Reserve the space; check the shell's reserved columns; avoid a visible status line |
+| A toolbar that gains buttons when the data arrives | On a phone the row wraps to more rows and pushes the list down (Mentions: 0.17, score 91) | Draw every button at the start, held with `inert`, and keep the toolbar's phone height in the app's CSS until the script has drawn them (Mentions: 0.02 or less, score 99). Write a line that would wrap ("Last updated") into the page at build time. Measure at 360, 390, 412 and 430 px |
 | Images | Other sites' full-size photos | Do not send them to phones |
 | A tab page that loads a table (Quality, Projects, Tech) | The weekly scan and PageSpeed test only the home page, so a tab page can shift at 0.2 with no score showing it | Run Lighthouse on `/#tab` yourself; put the status line below the tabs; put `data-loading` on the table's wrapper and remove it when the data is in or has failed (Marin OS: Accessibility 0.438 → 0.028, Tech 0.382 → 0.025, Projects 0.105 → 0.029); hold a short note under the table until the rows are in |
 
