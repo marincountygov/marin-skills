@@ -10,7 +10,7 @@ The skill is thin on purpose. The standard lives in [marin-digital-standards](ht
 - `guides/spec/`: the Project spec guide, with its steps and prompts.
 - `interview-guide.md`: questions for the project owner.
 - `templates/`: the shape of `SPEC.md` and `PROJECT-BRIEF.md`.
-- `tests/`: checks that the standard, templates, and prompts agree, plus example projects.
+- `tests/`: checks that the standard, templates, and prompts agree, example projects, and `test-log.md` for runs in a chat tool.
 
 ## Other platforms
 
