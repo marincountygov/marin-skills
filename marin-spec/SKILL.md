@@ -1,6 +1,6 @@
 ---
 name: marin-spec
-summary: Turn project discovery material into a build-ready Marin Spec (SPEC.md and PROJECT-BRIEF.md), or review an existing spec against the Marin Spec standard, without using the Marin Spec app.
+summary: Turn project discovery material into a build-ready Marin Spec (SPEC.md and PROJECT-BRIEF.md), or review an existing spec against the Marin Spec standard, without using the Marin Chat app.
 description: Use this skill when asked to write a specification, requirements document, or project brief for a County of Marin project from interview notes, transcripts, or supporting documents; to find gaps in project material before writing requirements; or to review a spec against the Marin Spec standard before handing it to a coding agent.
 ---
 
@@ -44,5 +44,5 @@ Read the current versions each time.
 - The order of work for a new project, including review and approval before building, belongs to `marin-new-project`. When it is in use, its stages decide what happens after the spec.
 - Building the app belongs to `marin-app-builder`.
 - A deep security review belongs to `security-review`.
-- Change the standard in `marin-digital-standards`. Change the prompts, templates, interview guide, and guide steps here. The copies in the `marin-spec` app repo are frozen until the app reads from here.
+- Change the standard in `marin-digital-standards`. Change the prompts, templates, interview guide, and guide steps here. The `marin-chat` app copies approved guides from here.
 - Guide rules, status, and approval are in the `marin-chat` skill. Run `python3 -m unittest discover -s marin-spec/tests` after a change, with `marin-digital-standards` checked out beside this repo.
