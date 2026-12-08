@@ -41,6 +41,14 @@ For each target query, identify:
 - Recommended synonym
 - Recommended redirect or consolidation, if needed
 
+## Search in MarinOS apps
+
+The layout, matching and messages of search in a MarinOS app are fixed by `<marin-search>` ("Search" in `marin-ui/docs/components.md`). Improve results through the app's search list, not its code:
+
+- Name each result as people would ask for it, and put acronyms and everyday words in its other names (`a`).
+- Say what each result is and what it is part of (`w`), so two with the same name can be told apart.
+- Leave out anything that has no page to open or is not listed.
+
 ## Common problems
 
 - Department pages ranking above task pages.
