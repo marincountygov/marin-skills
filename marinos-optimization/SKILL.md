@@ -31,7 +31,7 @@ Find what is slowing a page down or moving it around, fix the cause in the right
 | Largest-paint element and its parts | If it is text drawn by script, the page waits for data | Put the first items in the page when it is built; show the controls before the data |
 | Render-blocking files | A script in the head with no `defer`, or a library the first screen does not need | `defer` it, or fetch it when its feature is used |
 | Biggest files | A library most visitors never use (Excel reader, map, generator), or a data file of megabytes | Load it on use; draw a first view from the page itself |
-| Long tasks and page size | A list drawn in full, hidden menus on every card | Draw 100 and "Show more"; write a card's detail when it is opened |
+| Long tasks and page size | A list drawn in full, hidden menus on every card | Draw 100 and "Show more"; keep a thing's detail on the page its card opens |
 | Hidden tabs and charts | A tab nobody has opened is drawn with the page (Mentions: over half of 6,600 elements) | Draw it when it is opened, and draw the rest in steps with a `setTimeout` pause between (Mentions, slowed phone: blocking time 580 to 180 ms, score 84 to 96) |
 | Layout shift | Content that arrives late pushes what is on screen | Reserve the space; check the shell's reserved columns; avoid a visible status line |
 | A toolbar that gains buttons when the data arrives | On a phone the row wraps to more rows and pushes the list down (Mentions: 0.17, score 91) | Draw every button at the start, held with `inert`, and keep the toolbar's phone height in the app's CSS until the script has drawn them (Mentions: 0.02 or less, score 99). Write a line that would wrap ("Last updated") into the page at build time. Measure at 360, 390, 412 and 430 px |
