@@ -70,7 +70,7 @@ Do not use accessibility-tree inspection as a substitute for keyboard or assisti
 - Custom `<div>`/`<span>` acting as a button, missing keyboard support and accessible name.
 - Dynamic error or status update not wrapped in a live region, so it's silent to assistive technology.
 - Status or required-field state conveyed by color alone. Check a pressed or picked button in forced-colors mode too, where a tint disappears.
-- A message shown far from the button that caused it. In a long list, press a button on the fortieth item and see whether the message is on screen (Compare's was 7,300 pixels above, until App Shell 3.1.0).
+- A message shown far from the button that caused it. In a long list, press a button on the fortieth item and see whether the message is on screen (a card's was 7,300 pixels above, until App Shell 3.1.0).
 - A list with its bullets off and no `role="list"`: Safari with VoiceOver stops calling it a list. The shell adds the role to lists of cards (App Shell 3.1.0).
 - Link text under 7:1 (WCAG 2.2 AAA, 1.4.6): use the shared color (`--app-link`), never an app's own.
 - Text of a tinted state (current nav link or step, focused or hovered menu item, pressed button or chip, status badge) under 7:1 (WCAG 2.2 AAA, 1.4.6) — use `--app-tint` (or `--app-tint-soft`) behind `--app-accent-on-tint`, never an accent tint the app mixes itself; check dark mode too, where a white-on-accent selected state can drop to about 1.7:1.
