@@ -230,8 +230,8 @@ Phone numbers are `tel:` links (`<a href="tel:+14154736528">415-473-6528</a>`), 
 
 Links say what they do (App Shell 2.20.0 and later): the shell adds the icon and words to every phone, email, file, map, feed and outside link, so write plain links with good text and never add a new-tab note, an external-link icon or `target="_blank"` to an outside link. Give a file link `data-link-size` when the data has the size. Only feeds and maps open a new tab. See `marin-ui/docs/components.md` ("Link context").
 Logo artwork is not recreated or distorted.
-The footer is `<marin-app-footer app-name="…">`: the app name, links to About, Security, Accessibility, Tech and Updates, and a link to MarinOS. The app writes no footer of its own.
-The footer shows the MarinOS group, the app's group and one "Share your {app name} feedback" link (with the `message-square` icon, not fixed or sticky) on every page, including pages below the home page.
+The footer is `<marin-app-footer app-name="…">`: the app name and its links (About first, then any `data-footer-links`, then Security, Accessibility, Tech and Updates for the sections it has, and Data last), then one link to MarinOS on the row below. The app writes no footer of its own.
+The footer shows the app's links, one MarinOS link below them and one "Share your {app name} feedback" link (with the `message-square` icon, not fixed or sticky) on every page, including pages below the home page.
 Headings, page `<title>` tags, breadcrumb text, and card/nav link text use AP-style sentence case (capitalize only the first word, proper nouns, and acronyms) — not Title Case and not forced all caps; see `marin-digital-standards/content-design/interface-writing.md`.
 Directory card titles are the links; duplicate "Open" links are absent.
 WAVE testing is run from an HTTP URL, or local-file access is enabled for the extension.
