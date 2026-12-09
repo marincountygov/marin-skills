@@ -47,6 +47,8 @@ Title/working title · owner · primary and secondary audience · user intent ·
 
 Before finalizing: the audience is specific, not "the public" · the intent is a task or question, not a topic · the purpose isn't just "provide information" · the content type matches the purpose · the recommended location is justified · duplicate or overlapping content has been identified · ownership is assigned or flagged as unresolved · success measures are meaningful.
 
+Descriptions (an app's, a card's, a page's meta) follow the table in "Descriptions" in `marin-digital-standards/content-design/interface-writing.md`: an app's starts with a verb and is at most 60 characters, a card's is a noun phrase of at most 60, a meta is at most 160, all at an 8th-grade reading level.
+
 ## Style
 
 Be direct and operational — recommendations, not abstract theory. Use tables for comparisons and briefs. When information is missing, proceed with a reasonable stated assumption rather than blocking on clarification.

@@ -26,6 +26,7 @@ Stop at the end of each stage, report briefly, and wait.
 
 - The user creates the repository from [`marin-app-template`](https://github.com/marincountygov/marin-app-template) ("Use this template") and clones it next to the other `marin-*` folders. Create or publish a repository only if the user asks.
 - Run it locally as the template README says.
+- Write the app description in `marin.yml` (`project.description`): a verb first, at most 60 characters, no period, 8th-grade words (*Make a QR code for a County website*). Run `python3 vendor/marinos/audit-descriptions.py . --fix` to copy it into the page. The rules are "Descriptions" in `marin-digital-standards/content-design/interface-writing.md`.
 
 Done when the starter page runs.
 

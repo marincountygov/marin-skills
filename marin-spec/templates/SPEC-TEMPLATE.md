@@ -5,6 +5,7 @@ Follows the Marin Spec standard (`marin-digital-standards/product-design/spec-st
 ## 1. Summary
 
 - **Project name:**
+- **App description:** A verb first, at most 60 characters, no period ("Descriptions" in `marin-digital-standards/content-design/interface-writing.md`)
 - **Problem:**
 - **Users:**
 - **Desired outcome:**
