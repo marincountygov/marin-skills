@@ -69,7 +69,10 @@ Do not use accessibility-tree inspection as a substitute for keyboard or assisti
 - Vague link text ("click here," "read more" with no surrounding context).
 - Custom `<div>`/`<span>` acting as a button, missing keyboard support and accessible name.
 - Dynamic error or status update not wrapped in a live region, so it's silent to assistive technology.
-- Status or required-field state conveyed by color alone.
+- Status or required-field state conveyed by color alone. Check a pressed or picked button in forced-colors mode too, where a tint disappears.
+- A message shown far from the button that caused it. In a long list, press a button on the fortieth item and see whether the message is on screen (a card's was 7,300 pixels above, until App Shell 3.1.0).
+- A list with its bullets off and no `role="list"`: Safari with VoiceOver stops calling it a list. The shell adds the role to lists of cards (App Shell 3.1.0).
+- Link text under 7:1 (WCAG 2.2 AAA, 1.4.6): use the shared color (`--app-link`), never an app's own.
 - Text of a tinted state (current nav link or step, focused or hovered menu item, pressed button or chip, status badge) under 7:1 (WCAG 2.2 AAA, 1.4.6) — use `--app-tint` (or `--app-tint-soft`) behind `--app-accent-on-tint`, never an accent tint the app mixes itself; check dark mode too, where a white-on-accent selected state can drop to about 1.7:1.
 - Form control borders (text, date, select, checkbox, radio) under 3:1 against what they sit on (WCAG 1.4.11). Pico's default border is about 1.4:1. Use `--app-control-border` (Marin UI 1.23.0, shell 1.10.1 and later), never `--app-border`, which is a decorative divider. When overriding a Pico variable, match Pico's selector (`:root:not([data-theme=dark])`); a plain `:root` rule loses to it, and a measured contrast that does not change is the clue.
 - An ARIA reference (`aria-labelledby`, `aria-controls`, `aria-describedby`) to an id that does not exist yet, for example a dialog that is named by a title created only when it opens. Add the attribute when the target is created, or keep the target in the markup. WAVE reports this as an error.
