@@ -9,6 +9,10 @@ Write accurate, useful page summaries that help residents decide whether a searc
 - Migrating content.
 - Auditing pages with vague or missing metadata.
 
+## MarinOS rules
+
+In a MarinOS app, "Descriptions" in `marin-digital-standards/content-design/interface-writing.md` sets the shape and wins over the principles below: at most 160 characters; the home page's meta is the app description from `marin.yml`; a section page's meta is the words of its home card; a record page's meta is the whole sentences of its data that fit, or a built line (`metaDescription` in `vendor/marinos/description.js`), never written new. 8th-grade words, no County of Marin outside an organization's name. `audit-descriptions.py` checks it.
+
 ## Principles
 
 1. Summarize the actual page.
