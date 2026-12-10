@@ -71,6 +71,19 @@ No Google Fonts, Adobe Fonts, jsDelivr, unpkg, cdnjs, or similar runtime static-
 Application CSS inherits the shared font tokens instead of creating an unrelated body font stack.
 ```
 
+## Commits and pull requests
+
+Each app's Updates page shows its merged pull requests: the title, linked to the pull request, and the points under `## Updates` in the body. People who use the app read them, so write them for those people. The rules are in `marin-digital-standards/content-design/release-notes.md`:
+
+- Title: one plain sentence that starts with a verb, 72 characters or less, no period, no `fix:` prefix (*Search courses, software and jobs*).
+- Body: only a `## Updates` heading and 1 to 5 points, each one short sentence about what a reader will notice. Delete the template's other text.
+- No file names, version numbers, code or build words (refactor, repo, schema, shell, script). No mention of AI tools or attribution lines.
+- About an 8th-grade reading level, in active voice.
+- Write the commit message the same way: the title, a blank line, then the same points.
+- Put the title and body in the compare link that opens the pull request: `?expand=1&title=…&body=…`, encoded.
+
+Before pushing, check the text with `python3 vendor/marinos/audit-pr-text.py --title "…" --body-file body.md`. Each app's `.github/workflows/pr-text.yml` runs it on every pull request; a failure shows there but does not block the merge. Old pull requests are fixed with the shell's `scripts/rewrite-pr-text.py`, after the owner approves the new text.
+
 ## Plans
 
 A plan for work that is not built yet goes in the repository's `plans/` folder. Delete it in the change that finishes the work. The repositories are public, so a plan holds no passwords, personal information or open security findings. The rule is in `marin-digital-standards/product-design/plans.md`.

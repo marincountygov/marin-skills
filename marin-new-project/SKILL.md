@@ -70,6 +70,7 @@ Done when every acceptance criterion in `SPEC.md` passes.
 ### 7. Launch
 
 - Run the checks and the reviews the builder skill calls for.
+- Check that `.github/workflows/pr-text.yml` and the `## Updates` pull request template came with the template, and that every pull request so far has a plain title and points: they show on the app's Updates page.
 - Replace the template's `README.md` and `AGENTS.md` text with the app's own.
 - Register the app in the MarinOS catalog, as the builder skill describes, if the owner wants it listed.
 - Delete `plans/BUILD-PLAN.md`.

@@ -30,6 +30,10 @@ Do not use this skill to remove legally required meaning, change policy, soften 
 8. Return the revised content first unless the user asked for analysis first.
 9. When useful, add a brief "What changed" note with 3–6 high-value edits, not an exhaustive diff.
 
+## Pull requests and the Updates page
+
+A pull request's title and its `## Updates` points show to the public on the app's Updates page. To review or rewrite one, follow `marin-digital-standards/content-design/release-notes.md`: say what a reader of the app will notice, not how the code changed, and leave out file names, version numbers and build words. Check the result with the shell's `audit-pr-text.py`. To fix old ones, fill in the review file that `marin-app-shell/scripts/rewrite-pr-text.py list <repo>` writes, and apply it only after the owner approves.
+
 ## Output modes
 
 Choose the mode that fits the request:

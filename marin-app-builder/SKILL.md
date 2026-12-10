@@ -253,6 +253,10 @@ security.json's profile, data declarations, and owner fields reflect this app sp
 
 For a resident-facing service specifically, also check it against `marin-digital-standards/product-design/principles.md`'s quality checklist (eligibility/requirements stated up front, one primary action per page, plain confirmation and next steps).
 
+## Commits and pull requests
+
+Commit messages and pull request titles and bodies show on the app's Updates page. Write them as "Commits and pull requests" in [`app-maintainer`](../app-maintainer/SKILL.md) says: a plain title, then only a `## Updates` list of 1 to 5 points.
+
 ## Plans
 
 A plan for work that is not built yet goes in the repository's `plans/` folder. Delete it in the change that finishes the work. The repositories are public, so a plan holds no passwords, personal information or open security findings. The rule is in `marin-digital-standards/product-design/plans.md`.
