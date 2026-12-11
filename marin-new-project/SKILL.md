@@ -48,6 +48,7 @@ Done when the blocking questions are answered.
 ### 4. Plan
 
 - Write `plans/BUILD-PLAN.md`: the build steps in order, each small enough for one session, each naming the requirement IDs it covers and how to check it.
+- Plan to use no outside code. If a step needs a library, font, package or outside service that is not on `marin-digital-standards/security/approved-dependencies.json`, make the request its own step before any step that uses it. The form is in `marin-digital-standards/security/dependencies.md`.
 - Put this line directly under the title: `Status: Stage 5, in review`.
 
 Done when the plan is written.
