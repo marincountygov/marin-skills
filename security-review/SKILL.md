@@ -38,6 +38,10 @@ Never write a fix, a script, or a `security.json` field that claims to have solv
 
 A new origin in `security.json` (for example a map tile server in `img-src`) is an app-specific addition, not a routine edit. Name the exact host and directive, never a wildcard. Record why, which provider terms apply, and the privacy effect (the host sees visitors' IP addresses) in the app's decision log and security information, show the owner the exact `security.json` diff before it lands, then regenerate the policy with `scripts/sync-security-meta.py --write` and confirm with a browser test that the host loads and nothing else was loosened. Do not describe this as a security review. See `marin-digital-standards/security/standard.md` and, for maps, `marin-skills/map-views`.
 
+## Reviewing outside code
+
+Run `python3 marin-app-shell/scripts/audit-dependencies.py <repo>`. Anything it lists is a finding. The fix is to remove it, or to stop and file a request (`marin-digital-standards/security/dependencies.md`), never to add it and ask later. The audit cannot recognize a short piece of copied code or see what a data job downloads, so look for those by hand. Check that `.github/workflows/shared-checks.yml` is there and unchanged from the template. GitHub's alerts do not cover library files copied into a repo.
+
 ## Writing an exception
 
 Every entry in `security.json`'s `exceptions` array needs all five fields, not a subset: `control` (name it precisely, e.g. "Clickjacking protection (frame-ancestors / X-Frame-Options)", not "headers"), `reason` (why the control isn't met — a hosting limitation, a genuine tradeoff, a not-yet-done item), `riskDescription` (what could actually go wrong, calibrated to this specific app — a staff-only tool with no auth carries different risk than one handling resident data), `owner`, and `expires`. An exception without a real expiration date is a permanent undocumented gap wearing a disguise — don't accept `expires` left as a copy-pasted placeholder from a year ago.
