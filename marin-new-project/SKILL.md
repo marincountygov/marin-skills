@@ -26,6 +26,7 @@ Stop at the end of each stage, report briefly, and wait.
 
 - The user creates the repository from [`marin-app-template`](https://github.com/marincountygov/marin-app-template) ("Use this template") and clones it next to the other `marin-*` folders. Create or publish a repository only if the user asks.
 - Run it locally as the template README says.
+- Setup before approval is limited to the app's name, description, icon and security settings. Build no features, such as a sign-in or password screen, until stage 5 is approved.
 - Write the app description in `marin.yml` (`project.description`): a verb first, at most 60 characters, no period, 8th-grade words (*Make a QR code for a County website*). Run `python3 vendor/marinos/audit-descriptions.py . --fix` to copy it into the page. The rules are "Descriptions" in `marin-digital-standards/content-design/interface-writing.md`.
 
 Done when the starter page runs.
@@ -41,6 +42,7 @@ Done when the user says the material is in.
 ### 3. Spec
 
 - Follow the [`marin-spec`](../marin-spec/SKILL.md) skill on everything in `discovery/`.
+- If `discovery/` holds a draft spec or brief written somewhere else, treat it as one more source to check against the others. It is not a finished spec.
 - Write `SPEC.md` and `PROJECT-BRIEF.md` at the root of the repository.
 
 Done when the blocking questions are answered.
@@ -50,6 +52,7 @@ Done when the blocking questions are answered.
 - Write `plans/BUILD-PLAN.md`: the build steps in order, each small enough for one session, each naming the requirement IDs it covers and how to check it.
 - Plan to use no outside code. If a step needs a library, font, package or outside service that is not on `marin-digital-standards/security/approved-dependencies.json`, make the request its own step before any step that uses it. The form is in `marin-digital-standards/security/dependencies.md`.
 - Put this line directly under the title: `Status: Stage 5, in review`.
+- Use these sections, in this order: **Already done** (setup from stage 1), **Decisions for the build** (choices that settle open questions or name a sibling app to copy), **Steps** (numbered, each with a **Covers** line for requirement and acceptance IDs and a **Check** line) and **Not built** (requirements left for later, and why).
 
 Done when the plan is written.
 
@@ -64,7 +67,7 @@ Done when the owner approves. Do not take silence or a partial answer as approva
 
 - Follow the [`marin-app-builder`](../marin-app-builder/SKILL.md) skill, one plan step at a time.
 - Mark each step done in the plan.
-- If the work shows the spec is wrong, stop, update the spec and plan, and get approval again.
+- If the work shows the spec is wrong, stop, update the spec and plan, and get approval again. Add a `Changes after step N` section to the plan that lists what changed. When the owner approves, set the status line to `Status: Approved again (date), stage 6`.
 
 Done when every acceptance criterion in `SPEC.md` passes.
 
@@ -72,7 +75,9 @@ Done when every acceptance criterion in `SPEC.md` passes.
 
 - Run the checks and the reviews the builder skill calls for.
 - Check that `.github/workflows/pr-text.yml` and the `## Updates` pull request template came with the template, and that every pull request so far has a plain title and points: they show on the app's Updates page.
-- Replace the template's `README.md` and `AGENTS.md` text with the app's own.
+- Replace the template's text in `README.md`, `AGENTS.md`, `CHANGELOG.md` and `docs/development.md` with the app's own.
+- The owner turns on GitHub Pages and adds a branch rule on `main` named "Check before merging" that requires a pull request and a passing `check`. Check that the shared link opens the app.
+- Move anything new the build made that other apps can use, such as a pattern, an icon or a fix, into the shared layers (`marin-ui`, `marin-app-shell`, `marin-app-template`, `marin-digital-standards`, `marin-skills`). Name each one in the launch report.
 - Register the app in the MarinOS catalog, as the builder skill describes, if the owner wants it listed.
 - Delete `plans/BUILD-PLAN.md`.
 
