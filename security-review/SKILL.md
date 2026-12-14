@@ -40,7 +40,7 @@ A new origin in `security.json` (for example a map tile server in `img-src`) is 
 
 ## Reviewing outside code
 
-Run `python3 marin-app-shell/scripts/audit-dependencies.py <repo>`. Anything it lists is a finding. The fix is to remove it, or to stop and file a request (`marin-digital-standards/security/dependencies.md`), never to add it and ask later. The audit cannot recognize a short piece of copied code or see what a data job downloads, so look for those by hand. Check that `.github/workflows/shared-checks.yml` is there and unchanged from the template. GitHub's alerts do not cover library files copied into a repo.
+Run `python3 marin-app-shell/scripts/audit-dependencies.py <repo>`. Anything it lists is a finding. The fix is to remove it, or to stop and file a request (`marin-digital-standards/security/dependencies.md`), never to add it and ask later. The audit cannot recognize a short piece of copied code or see what a data job downloads, so look for those by hand. Check that `.github/workflows/shared-checks.yml` is there and unchanged from the template. GitHub's alerts do not cover library files copied into a repo. Then run `python3 marin-app-shell/scripts/check-advisories.py` and read the lines for the repo under review: each is a published flaw at an approved version, with the version that fixes it. A library file that names no package (`advisories` in the list) is not looked up, so add its package to the list when it has one. marin-os runs both every week in its Weekly dependency check job.
 
 ## Writing an exception
 
