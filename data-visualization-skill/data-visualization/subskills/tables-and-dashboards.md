@@ -52,7 +52,7 @@ Avoid standalone numbers with no context.
 ## Stats in MarinOS apps
 
 - A stats tab shows KPI tiles first, then charts in single-column cards, as in `marin-mentions`. Use charts, not tables, for counts over time and for rankings, and keep the same blue for a single series.
-- Give each canvas chart `role="img"`, a text summary in `aria-label` (total, peak or top item), and a `visually-hidden` data table with the same numbers. Add a PNG download under each chart, plus Copy and All PNG for the tab.
+- Draw each chart with the shell's shared chart component and give it a `summary` (total, peak or top item); it adds the name, the hidden data table and the readout itself. Put `<marin-actions context="chart">` at each chart's top right, plus Copy and All PNG for the tab in its Copy and Download menus.
 - Every number and chart on the tab must come from the same filtered records as the list. Say what a count means where it is not obvious, for example "A record with several agencies counts once for each."
 - See `marin-app-builder` ("Data-browsing apps") for the full tab, filter, and button pattern.
 

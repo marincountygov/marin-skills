@@ -48,6 +48,6 @@ Provide:
 3. Optional equivalent table structure.
 4. Data source and caveat note.
 
-## Canvas charts in MarinOS apps
+## Charts in MarinOS apps
 
-A canvas has no text of its own. Set `role="img"` and an `aria-label` of the form "Title. Summary." (for example "Top: District 3 with 4, of 4 shown."), and recompute it on every render so it never goes stale as filters change. Add a table of the plotted values next to the canvas, inside a `visually-hidden` wrapper `<div>` (the class does not clip a `<table>` element and can add sideways scrolling on narrow screens). Set the chart library's default text and grid colors from the page's computed colors, since its default dark grey text disappears in dark mode, and rebuild charts when the color scheme changes. Do not rely on the chart's colors alone to carry meaning.
+Every chart comes from the App Shell's shared chart component (`[data-chart]` or `marinChart`; "Charts" in `marin-app-shell/docs/components.md`). It draws SVG and already gives each chart a name of the form "Title. Summary.", a visually hidden table of the plotted values (refilled on every redraw), a readout for the keyboard, a legend, dashes and stripes so color never carries meaning alone, and colors that work in light, dark and high contrast. Your part is the `summary`: state the real result ("Top: District 3 with 4, of 4 shown."), never a generic caption. Do not draw a chart another way. The requirements are `marin-digital-standards/accessibility/charts.md`.
