@@ -78,7 +78,7 @@ Done when every acceptance criterion in `SPEC.md` passes.
 - Replace the template's text in `README.md`, `AGENTS.md`, `CHANGELOG.md` and `docs/development.md` with the app's own.
 - The owner turns on GitHub Pages and adds a branch rule on `main` named "Check before merging" that requires a pull request and a passing `check`. Check that the shared link opens the app.
 - Move anything new the build made that other apps can use, such as a pattern, an icon or a fix, into the shared layers (`marin-ui`, `marin-app-shell`, `marin-app-template`, `marin-digital-standards`, `marin-skills`). Name each one in the launch report.
-- Register the app in the MarinOS catalog, as the builder skill describes, if the owner wants it listed.
+- Register the app in the MarinOS catalog, as the builder skill describes, if the owner wants it listed. Its address is the catalog entry's `url`, the same as `deployment.url` in `marin.yml`; nothing else in the app types a MarinOS address (`audit-hosts.py` checks).
 - Delete `plans/BUILD-PLAN.md`.
 
 Done when the owner signs off.
