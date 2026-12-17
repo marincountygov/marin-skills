@@ -29,6 +29,8 @@ Not a substitute for plain-language editing (`plain-language-review`), accessibi
 5. **Determine placement and metadata** — see `subskills/placement-and-metadata.md`.
 6. **Define success measures.** Prefer outcome measures (task completion, reduced support contacts, reduced confusion) over traffic volume alone — see `marin-digital-standards/content-design/principles.md`.
 
+For a MarinOS app's screens, the words are in its word lists, not its pages: plan and review them in the app's `text.json`, `tabs.json` and `form.json` and the shell's `src/text.json` (`marin-digital-standards/product-design/schema-first.md`, `content-design/interface-writing.md` "Where words live"). New content types start from a schema and a generator, not from hand-written pages.
+
 For ongoing ownership, review cadence, and scheduling once content is planned, hand off to `content-governance`. For evaluating content that already exists, use `content-audit`.
 
 ## Standard output: content strategy brief

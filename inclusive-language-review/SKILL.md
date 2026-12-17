@@ -22,6 +22,8 @@ Support respectful, culturally competent, trauma-informed, disability-aware, age
 6. **Preserve required terms with explanation** — if technical, legal, medical, or program language must remain, define it in plain language near first use.
 7. **Recommend escalation when needed** — see each category's escalation triggers in the standard. Route to legal counsel, privacy staff, HR, public health, emergency management, law enforcement leadership, equity staff, program owners, or communications leadership as appropriate; don't attempt the determination yourself.
 
+For a MarinOS app's screens, read the words from its word lists (the app's `text.json`, `tabs.json`, `form.json` and the shell's `marin-app-shell/src/text.json`), not from its pages, and return changes as entries (key and new words), keeping every `{slot}`.
+
 ## Output formats
 
 **Reviewing content:**

@@ -38,6 +38,10 @@ The path is `marin-ui` → `marin-app-shell` → app. An app never copies files 
 11. When the upgrade or fixes changed how the app loads or draws, suggest running `marinos-optimization/` on it.
 12. Report what the install changed, what you changed by hand, and what is left for a person to decide (a design choice, a missing owner, a repo under a commit hold).
 
+## When wording changes
+
+Words a person sees live in word lists (App Shell 3.18.0 and later; `marin-digital-standards/product-design/schema-first.md`). To change wording, edit the app's `text.json`, never the page or a script, then run `python3 vendor/marinos/build-text.py .` and commit the page it rewrites. A line every app shares (the no-JavaScript line, the loading line, the Share menu, status and error lines) is the shell's: change it in `marin-app-shell/src/text.json` and release the shell, never in one app. An app that still has a `text-baseline.json` is moving its words over: when you touch a screen, move its words to `text.json`, run `python3 vendor/marinos/audit-text.py . --write-baseline` so the baseline drops, and never add to the baseline. `scripts/check.sh` should run `build-text.py --check` and `audit-text.py --fail` (add them if the app has a `text.json` or a baseline and they are missing).
+
 ## When a shared component is replaced
 
 Replacing a component, tag, class, attribute or markup shape is not done until the old one is gone from every layer, so nothing drifts. Do not call old code "internal" or "harmless" and leave it.

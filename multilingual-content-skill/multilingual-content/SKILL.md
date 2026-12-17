@@ -43,6 +43,10 @@ When reviewing or creating multilingual content:
 7. Add or improve language-access notices where needed.
 8. Recommend review routing for high-risk content.
 
+## MarinOS apps: word lists are the path to other languages
+
+Every word on a MarinOS app's screens lives in a word list (the shell's `marin-app-shell/src/text.json` and the app's `text.json`). A translation is a sibling file with the same keys and its own `lang` (`text.es.json`); `build-text.py --check` fails when it has a key the English lacks, misses one or changes a `{slot}`, and lists keys whose English changed since. Spanish is planned first (step 8 of `marin-app-shell/plans/TEXT-SCHEMA-PLAN.md`) and is not in scope yet: no app is translated today. Data and content (department names, guides, courses) are not translated by that plan.
+
 ## Subskills
 
 Use these focused subskills as needed:
