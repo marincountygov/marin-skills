@@ -10,6 +10,8 @@ description: Use this skill when the user asks to audit a page, section, or cont
 
 Audit against user need, strategic purpose, accuracy, findability, ownership, performance, and maintenance burden — not style alone. A page can read beautifully and still fail this audit if nobody's using it or nobody owns it.
 
+For a MarinOS app, inventory its screen text from its word lists (`text.json`, `tabs.json`, `form.json` and the shell's `marin-app-shell/src/text.json`) rather than by scraping pages, and run `python3 vendor/marinos/audit-text.py .` to list words still typed into its pages and scripts. `marin-app-shell/scripts/sweep-apps.py` prints that count for every app.
+
 ## Audit dimensions
 
 - **User value** — Who needs this? What task does it support? What would users lose if it were removed?

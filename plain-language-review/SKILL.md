@@ -30,6 +30,10 @@ Do not use this skill to remove legally required meaning, change policy, soften 
 8. Return the revised content first unless the user asked for analysis first.
 9. When useful, add a brief "What changed" note with 3–6 high-value edits, not an exhaustive diff.
 
+## MarinOS app screens
+
+Review an app's screen text by reading its word lists, not by scraping its pages: the app's `text.json` (and `tabs.json`, `form.json`) and the shell's `marin-app-shell/src/text.json` for lines every app shares. Return edits as changed entries (key and new words), keep every `{slot}`, and keep labels, tabs and buttons without a period and in sentence case. A shell line changes for every app, so flag it rather than changing it in one app.
+
 ## Pull requests and the Updates page
 
 A pull request's title and its `## Updates` points show to the public on the app's Updates page. To review or rewrite one, follow `marin-digital-standards/content-design/release-notes.md`: say what a reader of the app will notice, not how the code changed, and leave out file names, version numbers and build words. Check the result with the shell's `audit-pr-text.py`. To fix old ones, fill in the review file that `marin-app-shell/scripts/rewrite-pr-text.py list <repo>` writes, and apply it only after the owner approves.

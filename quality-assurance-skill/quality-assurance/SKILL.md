@@ -35,6 +35,7 @@ Use the subskills as follows:
 4. Check whether separate specialist review is needed for accessibility, legal/policy, privacy, procurement, emergency notices, multilingual content, public records, or brand identity.
 5. For MarinOS apps, also verify local font/static-asset handling: Open Sans body/UI text, local Jost heading/display text, and no unapproved runtime static-asset CDN references.
 6. For web pages, run PageSpeed Insights on phone and desktop (and use `marinos-optimization/` when speed or layout shift needs work): layout shift below 0.1 and no failing accessibility audit (a page behind a sign-in is measured after signing in). Read speed from the saved PageSpeed report, not from a local run. For MarinOS apps, `vendor/marinos/audit-a11y.py . --fail` lists nothing, its notes (a blocking script, an `@import`) are fixed or explained, and the page has far fewer than 10,000 elements with real data (a long list is drawn in batches).
+   For MarinOS apps, `python3 vendor/marinos/build-text.py . --check` and `python3 vendor/marinos/audit-text.py . --fail` pass: every word comes from a word list, the page matches it, and no new word is typed in (an app moving its words over holds to its `text-baseline.json`).
 7. Classify findings by severity.
 8. Provide a publication-readiness decision with required fixes, recommended improvements, owner/escalation notes, and retest steps.
 

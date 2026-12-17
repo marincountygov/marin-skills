@@ -37,6 +37,7 @@ Read the current versions each time.
 - Do not infer that the built app uses AI because AI helped build it.
 - Refer to `marin-digital-standards` for accessibility, content, and security. Do not copy those standards into the spec.
 - Keep user-facing text in plain language, sentence case, and active voice.
+- For a MarinOS app, list each screen's words as keys with their text (`page.upload.heading`: "Upload a file"), grouped by where they show (`page`, `tabs`, `form`, `action`, `status`, `error`, `empty`), and each form's fields (label, help line, required, limits, choices, error lines). The builder copies them into `text.json`, `tabs.json` and `form.json`; nothing is typed into pages (`marin-digital-standards/product-design/schema-first.md`). Do not list the shell's own lines (the no-JavaScript and loading lines, Share, Filters reset); list only an extra line the app needs under them.
 - Do not commit, push, or publish anything unless asked.
 
 ## Boundaries

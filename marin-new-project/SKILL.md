@@ -44,6 +44,7 @@ Done when the user says the material is in.
 - Follow the [`marin-spec`](../marin-spec/SKILL.md) skill on everything in `discovery/`.
 - If `discovery/` holds a draft spec or brief written somewhere else, treat it as one more source to check against the others. It is not a finished spec.
 - Write `SPEC.md` and `PROJECT-BRIEF.md` at the root of the repository.
+- List each screen's words as keys and its form fields in `SPEC.md` (a heading, labels, buttons, help lines, status and error lines), so the build starts from the app's `text.json`, `tabs.json` and `form.json` (`marin-digital-standards/product-design/schema-first.md`). The no-JavaScript and loading lines are the shell's; list only an extra line under them if the app's people need one.
 - Pick the offline mode with the owner and write it in `SPEC.md`: `none` (always needs a connection, like chat), `shell` (pages open offline, data needs a connection) or `full` (the app and its own data work offline, like a file tool). Every app can be added to a home screen. The modes are "Home screen and offline" in the template's `docs/development.md`.
 
 Done when the blocking questions are answered.
@@ -68,6 +69,7 @@ Done when the owner approves. Do not take silence or a partial answer as approva
 ### 6. Build
 
 - Follow the [`marin-app-builder`](../marin-app-builder/SKILL.md) skill, one plan step at a time.
+- Write the words from the spec into `text.json` (and tabs into `tabs.json`) before the screens: pages and scripts hold keys, never words. `audit-text.py --fail` starts strict, with no baseline.
 - Mark each step done in the plan.
 - If the work shows the spec is wrong, stop, update the spec and plan, and get approval again. Add a `Changes after step N` section to the plan that lists what changed. When the owner approves, set the status line to `Status: Approved again (date), stage 6`.
 
