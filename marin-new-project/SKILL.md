@@ -44,6 +44,7 @@ Done when the user says the material is in.
 - Follow the [`marin-spec`](../marin-spec/SKILL.md) skill on everything in `discovery/`.
 - If `discovery/` holds a draft spec or brief written somewhere else, treat it as one more source to check against the others. It is not a finished spec.
 - Write `SPEC.md` and `PROJECT-BRIEF.md` at the root of the repository.
+- Pick the offline mode with the owner and write it in `SPEC.md`: `none` (always needs a connection, like chat), `shell` (pages open offline, data needs a connection) or `full` (the app and its own data work offline, like a file tool). Every app can be added to a home screen. The modes are "Home screen and offline" in the template's `docs/development.md`.
 
 Done when the blocking questions are answered.
 
@@ -51,6 +52,7 @@ Done when the blocking questions are answered.
 
 - Write `plans/BUILD-PLAN.md`: the build steps in order, each small enough for one session, each naming the requirement IDs it covers and how to check it.
 - Plan to use no outside code. If a step needs a library, font, package or outside service that is not on `marin-digital-standards/security/approved-dependencies.json`, make the request its own step before any step that uses it. The form is in `marin-digital-standards/security/dependencies.md`.
+- Make turning on `pwa:` with the spec's offline mode one of the steps, after the `APP_` placeholders and the icon in `catalog-entry.json` are filled in.
 - Put this line directly under the title: `Status: Stage 5, in review`.
 - Use these sections, in this order: **Already done** (setup from stage 1), **Decisions for the build** (choices that settle open questions or name a sibling app to copy), **Steps** (numbered, each with a **Covers** line for requirement and acceptance IDs and a **Check** line) and **Not built** (requirements left for later, and why).
 
