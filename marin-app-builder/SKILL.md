@@ -104,9 +104,9 @@ When the app lets people browse, filter, and summarize records, copy the interac
 
 Show every state: loading, error with retry, no results, and an empty calendar month. The loading message is always "Loading {app name}…" (see "Wording for messages" below). Use `marin-skills/data-visualization-skill` for chart choices and accessible alternatives.
 
-## Offline use
+## Home screen and offline
 
-Only when the spec says the app must work with no connection (field or emergency use). Most apps do not need it. Follow "Offline use" in `marin-ui/docs/components.md`, and copy `marin-emergency` (`sw.js`, `assets/data.js`, `tests/browser_offline.py`) instead of writing it again. Never save private data for offline use: a password screen does not protect the saved copy. Test offline on the devices people will use.
+Every app can be added to a home screen. The App Shell does it: never write a worker, manifest or icons of the app's own, and never copy another app's. Turn on `pwa:` in `marin.yml` with the offline mode the spec picked (`none`, `shell` or `full`), then install the shell again, as "Home screen and offline" in the template's `docs/development.md` says. The rules are in `marin-app-shell/docs/integration.md`. Never save private data for offline use: a password screen does not protect the saved copy. Run `bash scripts/check.sh --browser`: `audit-pwa.py` and the shared browser test must pass. Test offline on the devices people will use.
 
 ## Wording for messages
 
