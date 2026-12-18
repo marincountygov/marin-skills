@@ -69,7 +69,7 @@ Done when the owner approves. Do not take silence or a partial answer as approva
 ### 6. Build
 
 - Follow the [`marin-app-builder`](../marin-app-builder/SKILL.md) skill, one plan step at a time.
-- Write the words from the spec into `text.json` (and tabs into `tabs.json`) before the screens: pages and scripts hold keys, never words. `audit-text.py --fail` starts strict, with no baseline.
+- Write the words from the spec into `text.json` (tabs into `tabs.json`, fields into `form.json`) before the screens: pages and scripts hold keys, never words. `audit-text.py --fail` starts strict, with no baseline.
 - Mark each step done in the plan.
 - If the work shows the spec is wrong, stop, update the spec and plan, and get approval again. Add a `Changes after step N` section to the plan that lists what changed. When the owner approves, set the status line to `Status: Approved again (date), stage 6`.
 
